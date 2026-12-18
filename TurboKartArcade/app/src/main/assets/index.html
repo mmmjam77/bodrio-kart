@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>TurboKart Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD DURING RACE -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="hud-pill hud-pos">
+          <span id="hud-pos-num">1</span><span class="hud-pos-ord">°</span>
+          <span class="hud-pos-total">/6</span>
+        </div>
+        <div class="hud-pill hud-lap">
+          <span class="hud-label">VUELTA</span>
+          <span id="hud-lap-val">1/3</span>
+        </div>
+        <div class="hud-pill hud-time">
+          <span id="hud-time-val">00:00.00</span>
+        </div>
+      </div>
+
+      <div class="hud-top-center">
+        <div id="hud-item-slot" class="item-slot empty" aria-label="Ítem actual">
+          <span id="hud-item-icon">?</span>
+          <span id="hud-item-label"></span>
+        </div>
+        <div id="hud-drift-bar" class="drift-indicator hidden">
+          <div id="hud-drift-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <canvas id="minimap" width="136" height="90"></canvas>
+        <div class="hud-actions">
+          <button id="btn-mute" class="icon-btn" aria-label="Sonido">🔊</button>
+          <button id="btn-pause" class="icon-btn" aria-label="Pausa">⏸</button>
+        </div>
+      </div>
+
+      <div id="hud-toast" class="hud-toast hidden"></div>
+      <div id="wrong-way" class="wrong-way hidden">↺ ¡DIRECCIÓN CONTRARIA!</div>
+
+      <!-- MULTI-TOUCH CONTROLS -->
+      <div class="touch-controls">
+        <div class="touch-left">
+          <button id="btn-left" class="ctrl-btn steer-btn" aria-label="Izquierda">◀</button>
+          <button id="btn-right" class="ctrl-btn steer-btn" aria-label="Derecha">▶</button>
+        </div>
+
+        <div class="touch-right">
+          <div class="touch-right-top">
+            <button id="btn-item" class="ctrl-btn item-btn disabled" aria-label="Usar ítem">
+              <span id="btn-item-icon">⚡</span>
+              <small>ÍTEM</small>
+            </button>
+            <button id="btn-drift" class="ctrl-btn drift-btn" aria-label="Derrapar">
+              <span>⇄</span>
+              <small>DERIVA</small>
+            </button>
+          </div>
+          <div class="touch-right-bottom">
+            <button id="btn-brake" class="ctrl-btn brake-btn" aria-label="Frenar o reversa">
+              <span>FRENO</span>
+            </button>
+            <button id="btn-gas" class="ctrl-btn gas-btn" aria-label="Acelerar">
+              <span>GAS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN OVERLAY -->
+    <div id="countdown" class="countdown hidden">3</div>
+
+    <!-- MAIN MENU -->
+    <div id="menu-screen" class="overlay">
+      <div class="menu-card">
+        <div class="logo-wrap">
+          <div class="logo-flag">🏁</div>
+          <h1 class="logo-title">TURBO<span>KART</span></h1>
+          <div class="logo-sub">ARCADE GRAND PRIX</div>
+        </div>
+
+        <div class="selector-label">ELIGE TU KART</div>
+        <div id="kart-selector" class="kart-selector"></div>
+
+        <div class="menu-options">
+          <label class="toggle-chip">
+            <input type="checkbox" id="opt-auto-gas" checked />
+            <span class="chip-box"></span>
+            <span>Auto-Acelerar</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="opt-sfx" checked />
+            <span class="chip-box"></span>
+            <span>Sonido SFX</span>
+          </label>
+        </div>
+
+        <button id="btn-play" class="primary-btn pulse">¡CORRER!</button>
+        <div class="menu-hint">PC: Flechas/WASD · Shift: Deriva · Espacio/E: Ítem</div>
+      </div>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="modal-card">
+        <h2>PAUSA</h2>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn">REANUDAR</button>
+          <button id="btn-restart" class="secondary-btn">REINICIAR</button>
+          <button id="btn-menu" class="secondary-btn ghost">MENÚ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS / PODIUM OVERLAY -->
+    <div id="results-screen" class="overlay hidden">
+      <div class="modal-card results-card">
+        <div id="results-badge" class="results-badge">🏆</div>
+        <h2 id="results-title">¡1° LUGAR!</h2>
+        <div id="results-time" class="results-time">00:00.00</div>
+        <div id="results-standings" class="standings-list"></div>
+        <div class="modal-actions row">
+          <button id="btn-retry" class="primary-btn">REINTENTAR</button>
+          <button id="btn-change-kart" class="secondary-btn">CAMBIAR KART</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
